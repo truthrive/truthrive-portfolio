@@ -321,7 +321,7 @@ import { caseStudies } from '../data/caseStudies';
     let scrollRange = 0;
 
     const calculateDimensions = () => {
-      isDesktop = window.innerWidth >= 1024;
+      isDesktop = window.innerWidth >= 1280 && window.innerHeight >= 720;
       headerHeight = header instanceof HTMLElement ? header.offsetHeight : 80;
 
       if (isDesktop && !prefersReducedMotion) {

@@ -497,7 +497,8 @@ p { margin: 0; }
 
 /* 8. Responsive Design */
 @media (max-width: 1024px) {
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-grid,
+  .card-grid.audience-fit-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-grid { grid-template-columns: 1fr; gap: 48px; }
   .two-col-card { grid-template-columns: 1fr; }
 }
@@ -509,10 +510,11 @@ p { margin: 0; }
 
 @media (max-width: 640px) {
   .container { width: min(100% - 32px, 1120px); }
-  .card-grid { grid-template-columns: 1fr; }
+  .card-grid,
+  .card-grid.audience-fit-grid { grid-template-columns: 1fr; }
   .hero-stats { grid-template-columns: 1fr; gap: 20px; }
   .btn-group { flex-direction: column; align-items: stretch; }
-  .btn { width: 100%; }
+  .btn-group .btn { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

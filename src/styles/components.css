@@ -294,7 +294,7 @@
 }
 
 .stat-value {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 6vw, 2rem);
   font-weight: 800;
   color: var(--color-text);
   margin-bottom: 8px;
@@ -796,6 +796,17 @@
   color: var(--color-accent);
 }
 
+@media (max-width: 480px) {
+  .signal-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .signal-row-values {
+    align-self: flex-start;
+  }
+}
+
 /* Disclaimer — calm and small */
 .signal-disclaimer {
   margin-top: 20px;
@@ -1104,6 +1115,7 @@
 .case-showcase-section {
   background-color: var(--color-muted-section);
   position: relative;
+  overflow-x: clip;
 }
 
 .case-showcase-wrapper {
@@ -1117,7 +1129,7 @@
   box-sizing: border-box;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .case-showcase-wrapper.is-pinned-mode .case-showcase-sticky {
     position: sticky;
     display: flex;
@@ -1125,6 +1137,33 @@
     justify-content: center;
     box-sizing: border-box;
   }
+}
+
+.case-showcase-wrapper:not(.is-pinned-mode) .case-story-progress {
+  display: none;
+}
+
+.case-showcase-wrapper:not(.is-pinned-mode) .case-showcase__track {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  padding-right: max(1.5rem, calc((100% - 1120px) / 2));
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.case-showcase-wrapper:not(.is-pinned-mode) .case-showcase__track::-webkit-scrollbar {
+  display: none;
+}
+
+.case-showcase-wrapper:not(.is-pinned-mode) .cs-mobile-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .case-showcase-container {
@@ -1194,14 +1233,10 @@
   transition: width 0.15s ease-out;
 }
 
-/* Full-Bleed Viewport & Track (spans 100vw browser width) */
+/* Full-Bleed Viewport & Track (spans full section width without 100vw scrollbar overflow) */
 .case-showcase-viewport {
   position: relative;
-  width: 100vw;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
+  width: 100%;
   overflow: hidden;
   margin-top: clamp(1rem, 2vh, 1.5rem);
 }
@@ -3750,7 +3785,7 @@
 
   .case-showcase-heading .section-title {
     font-size: clamp(2rem, 3.8vw, 3.25rem);
-    line-height: 0.95;
+    line-height: 1.15;
     margin-bottom: 8px;
   }
 
